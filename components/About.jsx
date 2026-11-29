@@ -44,7 +44,7 @@ export default function About() {
             ))}
           </div>
 
-          <Reveal delay={0.3}>
+          {NOW_BUILDING.length > 0 && <Reveal delay={0.3}>
             <div className="card now">
               <div className="now-head"><span className="now-pulse" aria-hidden="true" />Currently building</div>
               {NOW_BUILDING.map((p) => (
@@ -59,7 +59,7 @@ export default function About() {
                 </a>
               ))}
             </div>
-          </Reveal>
+          </Reveal>}
         </div>
       </div>
     </section>

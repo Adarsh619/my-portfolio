@@ -18,7 +18,7 @@ export const PERSON = {
   email: 'adarshpradhan77@gmail.com',
   linkedin: 'https://linkedin.com/in/adarshpradhan02',
   github: 'https://github.com/Adarsh619',
-  bio: 'I’m a Full-Stack Developer Intern at Nexvia Technologies. There I built and deployed a Multi-Tenant SaaS Project Management Platform and ShopSphere, a multi-vendor marketplace. Outside work I’m building PaperWeave, an AI research assistant. Earlier projects include Groundwork, a PDF assistant that cites its pages, Aizen Map, a Bengaluru discovery app live on Netlify, and this portfolio. I have a B.Tech in Computer Science, I’m pursuing an MCA, and I bring two years of experience in tech support and IT recruitment.',
+  bio: 'I’m a Full-Stack Developer Intern at Nexvia Technologies. There I built and deployed a Multi-Tenant SaaS Project Management Platform and ShopSphere, a multi-vendor marketplace. Outside work I built and deployed PaperWeave, an AI research assistant. Earlier projects include Groundwork, a PDF assistant that cites its pages, Aizen Map, a Bengaluru discovery app live on Netlify, and this portfolio. I have a B.Tech in Computer Science, I’m pursuing an MCA, and I bring two years of experience in tech support and IT recruitment.',
 };
 
 export const NAV = [
@@ -52,8 +52,8 @@ export const HERO_QUICK = [
 ];
 
 export const STATS = [
-  { value: 8, label: 'Projects built' },
-  { value: 4, label: 'Live deployments' },
+  { value: 9, label: 'Projects built' },
+  { value: 5, label: 'Live deployments' },
   { value: 526, label: 'Automated tests in my internship projects' },
   { value: 2, label: 'Certifications' }
 ];
@@ -104,6 +104,27 @@ export const PROJECTS = [
     images: ['/projects/shopsphere-1.png'],
     liveUrl: 'https://shopsphere-fs01.vercel.app',
     codeUrl: 'https://github.com/Adarsh619/Rout_Adarsh_Pradhan_Capstone_Projects/tree/main/FS-01'
+  },
+  {
+    slug: 'paperweave',
+    name: 'PaperWeave',
+    title: 'Agentic GraphRAG research assistant',
+    tagline: 'Ask about AI, computer science, physics or math research and get answers with verified citations, plus the knowledge graph behind them.',
+    year: 'AI app · Live',
+    tags: ['Python', 'FastAPI', 'LangGraph', 'Neo4j', 'Qdrant', 'Next.js', 'Groq'],
+    problem: 'Research chatbots answer confidently but can’t show where a claim came from, and plain vector search can’t follow how papers build on each other.',
+    solution: 'A research assistant that answers questions about AI, computer science, physics and math papers with verified citations, and shows the knowledge graph of papers and methods behind every answer.',
+    highlights: [
+      'A LangGraph agent that plans, retrieves (graph queries, hybrid search, live arXiv), checks its evidence and rewrites the query when the evidence is thin',
+      'A knowledge graph of 9,153 papers across 30 topics: 88,968 citation links and 55,756 LLM-extracted methods, datasets and tasks in Neo4j',
+      'Hybrid dense + BM25 search in Qdrant; answers stream with verified arXiv citations and an interactive graph view',
+      'Beats vector-only RAG on 43 test questions: context recall 71% → 82%, citation recall 69% → 78%, comparisons 65% → 92%; declines off-topic questions',
+      'Follow-up questions, a trends page, and saved example answers that work while the free-tier backend sleeps',
+      '41 backend tests and CI on GitHub Actions; Next.js on Vercel, FastAPI on Render, Neo4j AuraDB and Qdrant Cloud'
+    ],
+    images: ['/projects/paperweave-1.png', '/projects/paperweave-2.png'],
+    liveUrl: 'https://paperweave-woad.vercel.app',
+    codeUrl: 'https://github.com/Adarsh619/paperweave'
   },
   {
     slug: 'groundwork',
@@ -280,16 +301,8 @@ export const TECH = [
 
 export const TECH_ALSO = ['RAG', 'GraphRAG', 'Embeddings', 'Hybrid search', 'REST APIs', 'Prompt engineering', 'Java'];
 
-/* "Currently building" panel in the About section. */
-export const NOW_BUILDING = [
-  {
-    name: 'PaperWeave',
-    kind: 'Personal',
-    summary: 'Agentic GraphRAG assistant that answers AI-research questions from a 500-paper knowledge graph, with citations.',
-    stack: ['FastAPI', 'LangGraph', 'Neo4j', 'Qdrant', 'Next.js'],
-    url: 'https://github.com/Adarsh619/paperweave'
-  }
-];
+/* "Currently building" panel in the About section (hidden while the list is empty). */
+export const NOW_BUILDING = [];
 
 export const EXPERIENCE = [
   {
