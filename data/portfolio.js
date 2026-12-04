@@ -172,12 +172,12 @@ export const PROJECTS = [
     title: 'This animated portfolio',
     tagline: 'The site you’re on: scroll-driven animation, an interactive hero and a quick-find menu, deployed automatically.',
     year: 'Portfolio',
-    tags: ['Next.js 15', 'React 19', 'GSAP', 'Lenis', 'Motion', 'Canvas API'],
+    tags: ['Next.js 15', 'React 19', 'GSAP', 'Lenis', 'Motion'],
     problem: 'A CV on paper doesn’t show how you build. A portfolio should let a recruiter see the work and find what they need in seconds.',
     solution: 'A static Next.js site with smooth scroll-driven animation, an interactive hero, light and dark modes, and a quick-find menu so visitors can jump straight to a project, the resume or contact details.',
     highlights: [
       'Next.js App Router, exported as a static site and deployed to GitHub Pages through a GitHub Actions workflow (Netlify config included)',
-      'GSAP ScrollTrigger and Lenis smooth scrolling, Motion layout transitions, a pointer-tilt hero photo inside an animated SVG orbit, and a custom canvas particle background',
+      'GSAP ScrollTrigger and Lenis smooth scrolling, Motion layout transitions, a pointer-tilt hero photo inside an animated SVG orbit',
       'Ctrl/Cmd+K quick navigation and an embedded resume viewer with PDF download',
       'One data file drives all projects, skills and experience'
     ],
@@ -345,4 +345,3 @@ export const CERTIFICATIONS = [
   { period: '2026', title: 'Claude Academy: Claude 101', org: 'Anthropic' }
 ];
 
-export const MARQUEE_ITEMS = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Django', 'Supabase', 'pgvector', 'Ollama', 'Docker', 'Playwright', 'Tailwind', 'GSAP', 'Three.js'];

@@ -40,15 +40,6 @@ em { font-style: normal; color: var(--accent); }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 
-/* ---------- Loader ---------- */
-.loader {
-  position: fixed; inset: 0; z-index: 100;
-  background: var(--accent); color: var(--on);
-  display: grid; place-items: center;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700; font-size: clamp(70px, 16vw, 180px);
-}
-
 /* ---------- Scroll progress ---------- */
 .progress {
   position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
@@ -139,17 +130,11 @@ kbd {
   padding: 3px 11px; color: var(--muted);
 }
 
-/* ---------- Magnetic wrapper ---------- */
-.magnetic { display: inline-block; }
-
 /* ---------- Hero ---------- */
 .hero {
   position: relative; min-height: 100svh; padding: 150px 5vw 80px;
   display: flex; flex-direction: column; justify-content: center;
   overflow: hidden; isolation: isolate;
-}
-.particles {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
 }
 .hero-grid {
   display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5vw; align-items: center;
@@ -207,17 +192,6 @@ kbd {
 }
 .quick button:hover { border-color: var(--accent); transform: translateY(-3px); }
 .quick small { display: block; color: var(--muted); font-size: 12px; }
-
-/* ---------- Marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 20px 0; }
-.track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
-.track span {
-  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
-  font-family: var(--font-display), sans-serif; font-size: clamp(20px, 2.6vw, 30px);
-  font-weight: 500; color: var(--muted); white-space: nowrap;
-}
-.track i { color: var(--accent); font-style: normal; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: start; }
@@ -350,6 +324,7 @@ kbd {
 }
 .dock button { padding: 9px 14px; border-radius: 99px; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .dock button:hover { background: var(--accent); color: var(--on); }
+@media (min-width: 901px) { .dock-wrap { display: none; } }
 
 /* ---------- Command palette ---------- */
 .palette-backdrop {
@@ -490,24 +465,6 @@ kbd {
 }
 .drawer-foot button:hover { border-color: var(--accent); }
 
-/* ---------- Custom cursor (fine pointers only) ---------- */
-.cursor-dot {
-  position: fixed; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px;
-  border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 200;
-}
-.cursor-ring {
-  position: fixed; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-  pointer-events: none; z-index: 199;
-}
-.cursor-ring-inner {
-  width: 100%; height: 100%; border-radius: 50%; border: 1.5px solid var(--accent);
-  display: grid; place-items: center;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s, border-color 0.35s;
-}
-.cursor-ring-inner.hover { transform: scale(1.6); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.cursor-ring-inner.label { transform: scale(2.6); background: var(--accent); }
-.cursor-ring-inner span { font-size: 4px; font-weight: 600; color: var(--on); white-space: nowrap; }
-
 /* ==========================================================================
    Animated page background
    ========================================================================== */
@@ -589,7 +546,6 @@ body { transition: background-color 0.6s ease, color 0.6s ease; }
 .aurora span { background: var(--glow-a); }
 .aurora span:nth-child(2) { background: var(--glow-b); }
 .aurora span:nth-child(3) { background: var(--glow-c); }
-.dotfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
 .theme-toggle {
   width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
@@ -608,32 +564,7 @@ body { transition: background-color 0.6s ease, color 0.6s ease; }
 /* ==========================================================================
    Side rails (wide screens only)
    ========================================================================== */
-.rail { position: fixed; top: 50%; transform: translateY(-50%); z-index: 45; display: none; flex-direction: column; }
-.rail-left { left: 18px; }
-.rail-right { right: 18px; }
-.rail-panel {
-  display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 22px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  backdrop-filter: blur(12px);
-}
-.rail-link {
-  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 12px;
-  color: var(--muted); font-size: 13px; white-space: nowrap; transition: color 0.3s, background 0.3s;
-}
-.rail-link:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.rail-link.on { color: var(--accent); }
-.rail-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; flex: 0 0 auto; }
-.rail-link.on .rail-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.rail-label { max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.5s, opacity 0.4s; }
-.rail-left:hover .rail-label { max-width: 120px; opacity: 1; }
-.rail-icon {
-  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--muted); border: 1px solid transparent; transition: color 0.3s, border-color 0.3s, transform 0.4s;
-}
-.rail-icon:hover { color: var(--accent); border-color: var(--line); transform: translateX(-3px); }
 @media (min-width: 1280px) {
-  .rail { display: flex; }
   .hero, .section, .footer { padding-left: 88px; padding-right: 88px; }
 }
 
@@ -655,7 +586,6 @@ body { transition: background-color 0.6s ease, color 0.6s ease; }
    ========================================================================== */
 .photo { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55); }
 .dot { box-shadow: none; }
-.rail-link.on .rail-dot { box-shadow: none; }
 .logo-img { box-shadow: none; }
 .pcard:hover { box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.5); }
 

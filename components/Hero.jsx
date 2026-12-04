@@ -4,8 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight } from 'lucide-react';
-import ParticleField from './ParticleField';
-import Magnetic from './Magnetic';
 import RotatingText from './RotatingText';
 import TiltPhoto from './TiltPhoto';
 import HeroBackdrop from './HeroBackdrop';
@@ -19,7 +17,7 @@ export default function Hero() {
   useGSAP(
     () => {
       gsap.registerPlugin(ScrollTrigger);
-      const tl = gsap.timeline({ delay: 1.5, defaults: { ease: 'expo.out' } });
+      const tl = gsap.timeline({ delay: 0.2, defaults: { ease: 'expo.out' } });
       tl.from('.hero .inner', { yPercent: 110, duration: 1.2, stagger: 0.07 })
         .from('.hero .h-anim', { y: 30, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
         .from('.hero .photo-wrap', { scale: 0.85, opacity: 0, duration: 1.4 }, '-=1.1')
@@ -36,7 +34,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero" ref={root}>
-      <ParticleField />
       <div className="hero-grid">
         <div>
           <span className="status h-anim"><i className="dot" /> <span className="shiny">{PERSON.availability}</span></span>
@@ -57,9 +54,9 @@ export default function Hero() {
             {PERSON.headline}
           </p>
           <div className="cta h-anim">
-            <Magnetic><a className="btn" href="#work" onClick={(e) => { e.preventDefault(); go('work'); }}>View my work <ArrowRight size={16} /></a></Magnetic>
-            <Magnetic><a className="btn ghost" href="#resume" onClick={(e) => { e.preventDefault(); go('resume'); }}>View resume</a></Magnetic>
-            <Magnetic><a className="btn ghost" href="#contact" onClick={(e) => { e.preventDefault(); go('contact'); }}>Get in touch</a></Magnetic>
+            <a className="btn" href="#work" onClick={(e) => { e.preventDefault(); go('work'); }}>View my work <ArrowRight size={16} /></a>
+            <a className="btn ghost" href="#resume" onClick={(e) => { e.preventDefault(); go('resume'); }}>View resume</a>
+            <a className="btn ghost" href="#contact" onClick={(e) => { e.preventDefault(); go('contact'); }}>Get in touch</a>
           </div>
         </div>
 

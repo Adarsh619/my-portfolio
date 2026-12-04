@@ -9,8 +9,8 @@ const body = Inter({ subsets: ['latin'], variable: '--font-body', weight: ['400'
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 export const metadata = {
-  title: 'Adarsh Pradhan R — Frontend & Full-Stack Developer',
-  description: 'Frontend and full-stack developer in Bengaluru. React, Next.js, TypeScript, RAG and AI-integrated web applications.'
+  title: 'Adarsh Pradhan R — Full-Stack Developer',
+  description: 'Full-stack developer in Bengaluru building SaaS platforms, marketplaces and AI-powered apps with TypeScript, React, Next.js, Node.js and PostgreSQL.'
 };
 
 export const viewport = {

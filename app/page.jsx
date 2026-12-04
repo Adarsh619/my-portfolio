@@ -1,9 +1,5 @@
-import Loader from '@/components/Loader';
 import Navbar from '@/components/Navbar';
-import SideRail from '@/components/SideRail';
-import DotField from '@/components/DotField';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
@@ -13,19 +9,13 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
 import CommandPalette from '@/components/CommandPalette';
-import ClickSpark from '@/components/ClickSpark';
 
 export default function Page() {
   return (
     <>
-      <DotField />
-      <ClickSpark />
-      <Loader />
       <Navbar />
-      <SideRail />
       <main>
         <Hero />
-        <Marquee />
         <About />
         <Projects />
         <Skills />

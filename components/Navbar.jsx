@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Command, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { NAV, RESUME_URL, asset } from '@/data/portfolio';
 import { useGo } from './useGo';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const go = useGo();
@@ -64,13 +65,7 @@ export default function Navbar() {
         <a className="btn ghost sm" href={RESUME_URL} download>
           <Download size={15} /> CV
         </a>
-        <button
-          className="btn ghost sm"
-          aria-label="Open quick find"
-          onClick={() => window.dispatchEvent(new Event('open-palette'))}
-        >
-          <Command size={14} /> <kbd>K</kbd>
-        </button>
+        <ThemeToggle />
       </div>
     </header>
   );
