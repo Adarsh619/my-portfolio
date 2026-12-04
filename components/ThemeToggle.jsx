@@ -4,10 +4,10 @@ import { Sun, Moon } from 'lucide-react';
 
 /* Switches dark/light mode. Uses a circular reveal from the click point when the browser supports it. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
-    setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    setTheme(document.documentElement.getAttribute('data-theme') || 'light');
   }, []);
 
   const apply = (next) => {

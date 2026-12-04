@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Github } from 'lucide-react';
 import Shot from './Shot';
-import Mockup from './Mockup';
 import { asset } from '@/data/portfolio';
 
 /* Side panel with full project details and screenshot gallery. */
@@ -44,21 +43,20 @@ export default function ProjectDrawer({ project: p, index, total, onClose, onPre
                 key={p.images[shot]}
                 src={asset(p.images[shot])}
                 alt={`${p.name} screenshot ${shot + 1}`}
-                fallback={<Mockup slug={p.slug} name={p.name} />}
               />
             </div>
             {p.images.length > 1 && (
               <div className="gallery-thumbs">
                 {p.images.map((img, i) => (
                   <button key={img} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={`Show screenshot ${i + 1}`}>
-                    <Shot src={asset(img)} alt="" fallback={<Mockup slug={p.slug} name={p.name} />} />
+                    <Shot src={asset(img)} alt="" />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <p className="eyebrow" style={{ marginTop: 26 }}>{p.year} · {p.tags.slice(0, 3).join(' · ')}</p>
+          <p className="kicker" style={{ marginTop: 26 }}>{p.year} · {p.tags.slice(0, 3).join(' · ')}</p>
           <h3 className="drawer-title">{p.title}</h3>
           <p className="drawer-tagline">{p.tagline}</p>
 
@@ -74,18 +72,18 @@ export default function ProjectDrawer({ project: p, index, total, onClose, onPre
           </ul>
 
           <h4>Stack</h4>
-          <div className="chips">
-            {p.tags.map((t) => <span key={t}>{t}</span>)}
-          </div>
+          <p className="stack">
+            {p.tags.join(' · ')}
+          </p>
 
-          <div className="cta" style={{ marginTop: 28 }}>
+          <div className="actions" style={{ marginTop: 28 }}>
             {p.liveUrl && (
-              <a className="btn" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                 Live site <ArrowUpRight size={16} />
               </a>
             )}
             {p.codeUrl && (
-              <a className="btn ghost" href={p.codeUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={p.codeUrl} target="_blank" rel="noopener noreferrer">
                 <Github size={16} /> Code
               </a>
             )}

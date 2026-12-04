@@ -1,86 +1,43 @@
 'use client';
-import { Fragment, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { ArrowRight } from 'lucide-react';
-import RotatingText from './RotatingText';
-import TiltPhoto from './TiltPhoto';
-import HeroBackdrop from './HeroBackdrop';
+import { Fragment } from 'react';
 import { useGo } from './useGo';
-import { PERSON, HERO_WORDS, HERO_ROTATE, HERO_CHIPS, HERO_QUICK, asset } from '@/data/portfolio';
+import { PERSON, PROOF, asset } from '@/data/portfolio';
 
 export default function Hero() {
-  const root = useRef(null);
   const go = useGo();
-
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger);
-      const tl = gsap.timeline({ delay: 0.2, defaults: { ease: 'expo.out' } });
-      tl.from('.hero .inner', { yPercent: 110, duration: 1.2, stagger: 0.07 })
-        .from('.hero .h-anim', { y: 30, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
-        .from('.hero .photo-wrap', { scale: 0.85, opacity: 0, duration: 1.4 }, '-=1.1')
-        .from('.hero .chip-wrap', { opacity: 0, y: 20, stagger: 0.12, duration: 0.7 }, '-=0.8');
-
-      gsap.to('.hero .photo-wrap', {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
-      });
-    },
-    { scope: root }
-  );
-
+  // Cursor spotlight over the grid (CSS reads --mx/--my).
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
   return (
-    <section id="top" className="hero" ref={root}>
-      <div className="hero-grid">
+    <section id="top" className="hero" onPointerMove={onMove}>
+      <div className="wrap hero-grid">
         <div>
-          <span className="status h-anim"><i className="dot" /> <span className="shiny">{PERSON.availability}</span></span>
-          <h1 className="hero-title" aria-label="Hi, I’m Adarsh. I build SaaS platforms, marketplaces, AI-powered apps and full-stack apps.">
-            {HERO_WORDS.map(([word, cls], i) => (
-              <Fragment key={i}>
-                <span className="word">
-                  <span className={`inner ${cls || ''}`}>{word}</span>
-                </span>
-                {(word === 'Adarsh.' || word === 'build') && <br />}
-              </Fragment>
+          <p className="status" data-hero><span className="dot pulse" aria-hidden="true" />{PERSON.availability}</p>
+          <h1 aria-label={PERSON.statement}>
+            {PERSON.statement.split(' ').map((w, i) => (
+              <Fragment key={i}><span className={`hw${i >= 7 ? ' hw-em' : ''}`} aria-hidden="true"><span>{w}</span></span>{' '}</Fragment>
             ))}
-            <span className="word">
-              <span className="inner"><RotatingText words={HERO_ROTATE} /></span>
-            </span>
           </h1>
-          <p className="hero-lead h-anim">
-            {PERSON.headline}
-          </p>
-          <div className="cta h-anim">
-            <a className="btn" href="#work" onClick={(e) => { e.preventDefault(); go('work'); }}>View my work <ArrowRight size={16} /></a>
-            <a className="btn ghost" href="#resume" onClick={(e) => { e.preventDefault(); go('resume'); }}>View resume</a>
-            <a className="btn ghost" href="#contact" onClick={(e) => { e.preventDefault(); go('contact'); }}>Get in touch</a>
+          <p className="lead" data-hero>{PERSON.headline}</p>
+          <div className="actions" data-hero>
+            <a className="btn btn-primary" href="#work" onClick={(e) => { e.preventDefault(); go('work'); }}>See selected work</a>
+            <a className="btn" href="#contact" onClick={(e) => { e.preventDefault(); go('contact'); }}>Get in touch</a>
           </div>
         </div>
-
-        <div className="photo-wrap">
-          <HeroBackdrop />
-          <TiltPhoto>
-            <div className="photo">
-              <img className="photo-img" src={asset('/assets/photo.jpg')} alt="Adarsh Pradhan R" />
-            </div>
-          </TiltPhoto>
-          {HERO_CHIPS.map((c, i) => (
-            <div key={c.label} className={`chip-wrap ${c.pos}`}>
-              <span className="chip" style={{ animationDelay: `${i * 0.7}s` }}>{c.label}</span>
-            </div>
-          ))}
-        </div>
+        <figure className="portrait" data-hero>
+          <div className="portrait-frame"><img src={asset('/assets/portrait.jpg')} alt={PERSON.name} width={340} height={425} /></div>
+          <figcaption className="portrait-chip"><span className="dot pulse" aria-hidden="true" />Open to roles</figcaption>
+        </figure>
       </div>
-
-      <div className="quick h-anim">
-        {HERO_QUICK.map((q) => (
-          <button key={q.target} onClick={() => go(q.target)}>
-            <small>{q.label}</small>{q.title} →
-          </button>
-        ))}
+      <div className="wrap">
+        <dl className="proof">
+          {PROOF.map(([v, l]) => (
+            <div key={l}><dt>{l}</dt><dd data-count>{v}</dd></div>
+          ))}
+        </dl>
       </div>
     </section>
   );

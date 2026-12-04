@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { TECH, TECH_GROUPS, TECH_ALSO, asset } from '@/data/portfolio';
-import { SectionHeading, Reveal } from './ui';
+import { SectionHeading } from './ui';
 
 /* Tech stack as one compact logo grid. The filter highlights a group without hiding anything,
    so every logo stays visible at a glance. Logos show in brand colour; black/white brands use the text colour. */
@@ -11,8 +11,9 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section">
+      <div className="wrap">
       <div className="stack-head">
-        <SectionHeading eyebrow="Toolbox" title="What I work with." />
+        <SectionHeading num="03" title="Tools I use" />
         <div className="stack-filters" role="group" aria-label="Highlight a group">
           {['All', ...TECH_GROUPS].map((g) => (
             <button key={g} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>
@@ -20,7 +21,7 @@ export default function Skills() {
         </div>
       </div>
 
-      <Reveal>
+      <div data-reveal>
         <ul className={`stack-grid${filtered ? ' filtered' : ''}`}>
           {TECH.map((t) => (
             <li key={t.name} className={`stack-tile${t.group === group ? ' on' : ''}`}>
@@ -34,7 +35,8 @@ export default function Skills() {
           ))}
         </ul>
         <p className="stack-also"><b>Also</b>{TECH_ALSO.join(' · ')}</p>
-      </Reveal>
+      </div>
+      </div>
     </section>
   );
 }

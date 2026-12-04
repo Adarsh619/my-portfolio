@@ -1,12 +1,14 @@
-import { Space_Grotesk, Inter } from 'next/font/google';
+import { Newsreader, Public_Sans, JetBrains_Mono } from 'next/font/google';
 import SmoothScroll from '@/components/SmoothScroll';
 import './globals.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', weight: ['400', '500', '700'] });
-const body = Inter({ subsets: ['latin'], variable: '--font-body', weight: ['400', '500'] });
+const display = Newsreader({ subsets: ['latin'], variable: '--font-display', weight: ['400', '500'] });
+const body = Public_Sans({ subsets: ['latin'], variable: '--font-body', weight: ['400', '500', '600'] });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
 
-/* Runs before paint so the saved theme (or system preference) applies with no flash. */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+/* Runs before paint: applies the saved theme (light by default) with no flash, and marks
+   the page for entrance motion unless the visitor prefers reduced motion. */
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');d.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){d.setAttribute('data-theme','light');}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');})();`;
 
 export const metadata = {
   title: 'Adarsh Pradhan R — Full-Stack Developer',
@@ -17,12 +19,12 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0b0c10'
+  themeColor: '#FAFAF7'
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

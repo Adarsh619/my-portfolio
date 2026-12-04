@@ -1,23 +1,20 @@
-'use client';
-import { Mail, Linkedin, Github } from 'lucide-react';
-import { PERSON } from '@/data/portfolio';
-import { Reveal } from './ui';
+import { PERSON, RESUME_URL } from '@/data/portfolio';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 export default function Contact() {
   return (
     <section id="contact" className="section contact">
-      <Reveal><p className="eyebrow">Contact</p></Reveal>
-      <Reveal delay={0.1}><h2 className="huge">Let’s talk.</h2></Reveal>
-      <Reveal delay={0.15}>
-        <p className="body-lg" style={{ maxWidth: 520, margin: '0 auto 36px' }}>
-          I’m looking for full-stack developer roles. The quickest way to reach me is email.
-        </p>
-      </Reveal>
-      <Reveal delay={0.2} className="cta center">
-          <a className="btn" href={`mailto:${PERSON.email}`}><Mail size={16} /> {PERSON.email}</a>
-          <a className="btn ghost" href={PERSON.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16} /> LinkedIn</a>
-          <a className="btn ghost" href={PERSON.github} target="_blank" rel="noopener noreferrer"><Github size={16} /> GitHub</a>
-      </Reveal>
+      <div className="wrap">
+        <h2 data-reveal>Hiring for a full-stack role? I’d like to hear about it.</h2>
+        <div className="actions" data-reveal>
+          <a className="btn btn-primary" href={`mailto:${PERSON.email}`}>Email me</a>
+          <a className="btn" href={PERSON.linkedin} {...ext}>LinkedIn ↗</a>
+          <a className="btn" href={PERSON.github} {...ext}>GitHub ↗</a>
+          <a className="btn" href={RESUME_URL} {...ext}>Resume · PDF, 2 pages</a>
+        </div>
+        <p className="contact-mail">{PERSON.email}</p>
+      </div>
     </section>
   );
 }

@@ -1,68 +1,68 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { PROJECTS, asset } from '@/data/portfolio';
 import { SectionHeading } from './ui';
+import { useGo } from './useGo';
 import Shot from './Shot';
-import Mockup from './Mockup';
 import ProjectDrawer from './ProjectDrawer';
 
-/* Card with 3D tilt that follows the pointer. */
-function ProjectCard({ p, index, onOpen }) {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), { stiffness: 200, damping: 20 });
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 200, damping: 20 });
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const host = (url) => (url ? new URL(url).host + (url.includes('github.com') ? new URL(url).pathname.split('/').slice(0, 3).join('/') : '') : '');
+const TIERS = [
+  ['internship', 'Internship work · Nexvia Technologies'],
+  ['personal', 'Personal projects'],
+  ['more', 'More builds']
+];
 
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const onLeave = () => { mx.set(0); my.set(0); };
-
+function CaseRow({ p, onOpen }) {
   return (
-    <motion.div
-      className="pcard"
-      role="button"
-      tabIndex={0}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.8, delay: (index % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      onClick={() => onOpen(index)}
-      onKeyDown={(e) => { if (e.key === 'Enter') onOpen(index); }}
-    >
-      <div className="pcard-media">
-        <Shot
-          src={asset(p.images[0])}
-          alt={`${p.name} cover`}
-          fallback={<Mockup slug={p.slug} name={p.name} />}
-        />
+    <article id={`p-${p.slug}`} className={`case case-${p.tier}`} data-reveal>
+      <div className="browser">
+        <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>{host(p.liveUrl || p.codeUrl)}</span></div>
+        <div className="shot-win"><Shot src={asset(p.images[0])} alt={`${p.name} screenshot`} /></div>
       </div>
-      <div className="pcard-body">
-        <div className="pcard-top">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <span>{p.year}</span>
-        </div>
+      <div className="case-body">
+        <p className="kicker">{p.year.replace(' · Live', '')}{p.liveUrl && <span className="live"><span className="dot pulse" aria-hidden="true" />Live</span>}</p>
         <h3>{p.name}</h3>
-        <p>{p.tagline}</p>
-        <div className="chips">
-          {p.tags.slice(0, 4).map((t) => <span key={t}>{t}</span>)}
+        <p className="case-title">{p.title}</p>
+        <p className="case-desc">{p.tagline}</p>
+        {p.metrics && (
+          <dl className="metrics">
+            {p.metrics.map(([v, l]) => <div key={l}><dt>{l}</dt><dd data-count>{v}</dd></div>)}
+          </dl>
+        )}
+        <p className="stack">{p.tags.join(' · ')}</p>
+        <div className="links">
+          {p.liveUrl && <a href={p.liveUrl} {...ext}>Live site ↗</a>}
+          {p.codeUrl && <a href={p.codeUrl} {...ext}>Code ↗</a>}
+          <button onClick={onOpen}>Case study →</button>
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
 export default function Projects() {
   const [active, setActive] = useState(null);
+  const [current, setCurrent] = useState(PROJECTS[0].slug);
   const lenis = useLenis();
+  const go = useGo();
   const total = PROJECTS.length;
+  const live = PROJECTS.filter((p) => p.liveUrl).length;
+  const tier = (t) => PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.tier === t);
+
+  // Highlight the project on screen in the sticky index.
+  useEffect(() => {
+    const els = PROJECTS.map((p) => document.getElementById(`p-${p.slug}`)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id.slice(2)); }),
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   // Lock page scroll while the panel is open; keyboard controls.
   useEffect(() => {
@@ -82,11 +82,44 @@ export default function Projects() {
 
   return (
     <section id="work" className="section">
-      <SectionHeading eyebrow="Selected work" title="Things I’ve built." />
-      <div className="project-grid">
-        {PROJECTS.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} index={i} onOpen={setActive} />
-        ))}
+      <div className="wrap">
+        <SectionHeading num="01" title="Selected work" note={`${total} projects · ${live} live`} />
+        <div className="work-layout">
+          <nav className="work-index" aria-label="Projects">
+            {TIERS.map(([t, label]) => (
+              <div key={t}>
+                <p>{label.split(' · ')[0]}</p>
+                {tier(t).map(([p]) => (
+                  <a key={p.slug} href={`#p-${p.slug}`} className={current === p.slug ? 'on' : ''}
+                    onClick={(e) => { e.preventDefault(); go(`p-${p.slug}`); }}>
+                    {p.title.includes(':') ? p.title.split(':')[0] : p.name}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </nav>
+
+          <div className="work-list">
+            {TIERS.slice(0, 2).map(([t, label]) => (
+              <div key={t}>
+                <h3 className="tier-head" data-reveal>{label}</h3>
+                {tier(t).map(([p, i]) => <CaseRow key={p.slug} p={p} onOpen={() => setActive(i)} />)}
+              </div>
+            ))}
+            <h3 className="tier-head" data-reveal>{TIERS[2][1]}</h3>
+            <ul className="more-list" data-stagger>
+              {tier('more').map(([p, i]) => (
+                <li key={p.slug} id={`p-${p.slug}`}>
+                  <button onClick={() => setActive(i)}>
+                    <strong>{p.name}</strong>
+                    <span>{p.tagline}</span>
+                    <span className="mono">{p.tags.slice(0, 3).join(' · ')}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
 
       <AnimatePresence>

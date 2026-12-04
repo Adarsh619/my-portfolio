@@ -14,48 +14,28 @@ export const PERSON = {
   role: 'Frontend and Full-Stack Developer',
   headline: 'Full-stack developer building SaaS platforms, marketplaces and AI-powered apps that cite their sources, with TypeScript, React, Next.js, Node.js and PostgreSQL. I take products from database design to deployment, with tested code and clean, fast interfaces.',
   location: 'Bengaluru, India',
-  availability: 'Open to full-stack developer roles · Bengaluru',
+  availability: 'Full-Stack Developer Intern at Nexvia Technologies · Open to roles · Bengaluru',
+  statement: 'I build full-stack products, from the database to the deploy.',
   email: 'adarshpradhan77@gmail.com',
   linkedin: 'https://linkedin.com/in/adarshpradhan02',
   github: 'https://github.com/Adarsh619',
   bio: 'I’m a Full-Stack Developer Intern at Nexvia Technologies. There I built and deployed a Multi-Tenant SaaS Project Management Platform and ShopSphere, a multi-vendor marketplace. Outside work I built and deployed PaperWeave, an AI research assistant. Earlier projects include Groundwork, a PDF assistant that cites its pages, Aizen Map, a Bengaluru discovery app live on Netlify, and this portfolio. I have a B.Tech in Computer Science, I’m pursuing an MCA, and I bring two years of experience in tech support and IT recruitment.',
 };
 
+/* Proof strip under the hero: [value, label]. Plain numbers count up on first view. */
+export const PROOF = [
+  ['526', 'automated tests in my internship projects'],
+  ['5', 'live products'],
+  ['9', 'projects built'],
+  ['0', 'errors across 5,403 load-test requests']
+];
+
 export const NAV = [
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
-  { id: 'resume', label: 'Resume' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' }
-];
-
-export const HERO_WORDS = [
-  ['Hi,'], ['I’m'], ['Adarsh.', 'accent'], ['I'], ['build']
-];
-
-export const HERO_ROTATE = ['SaaS platforms.', 'marketplaces.', 'AI-powered apps.', 'full-stack apps.'];
-
-export const HERO_CHIPS = [
-  { label: 'React', pos: 'chip-1' },
-  { label: 'Next.js', pos: 'chip-2' },
-  { label: 'TypeScript', pos: 'chip-3' },
-  { label: 'Node.js', pos: 'chip-4' }
-];
-
-export const HERO_QUICK = [
-  { label: 'Best project', title: 'Multi-tenant SaaS', target: 'work' },
-  { label: 'Stack', title: 'Skills at a glance', target: 'skills' },
-  { label: 'Background', title: 'Experience', target: 'experience' },
-  { label: 'Documents', title: 'Resume', target: 'resume' },
-  { label: 'Hiring?', title: 'Contact me', target: 'contact' }
-];
-
-export const STATS = [
-  { value: 9, label: 'Projects built' },
-  { value: 5, label: 'Live deployments' },
-  { value: 526, label: 'Automated tests in my internship projects' },
-  { value: 2, label: 'Certifications' }
 ];
 
 /* images: files in public/projects/, first one is the card cover.
@@ -63,6 +43,8 @@ export const STATS = [
 export const PROJECTS = [
   {
     slug: 'taskflow',
+    tier: 'internship',
+    metrics: [['197', 'backend tests'], ['96%', 'backend coverage'], ['63', 'frontend tests']],
     name: 'Multi-Tenant SaaS Project Management Platform',
     title: 'TaskFlow: a Jira-style workspace for every company',
     tagline: 'A Jira-style workspace where every company gets its own boards, sprints and billing, kept fully separate from every other company.',
@@ -86,6 +68,8 @@ export const PROJECTS = [
   },
   {
     slug: 'shopsphere',
+    tier: 'internship',
+    metrics: [['5,403', 'live requests, 0 errors'], ['266', 'automated tests'], ['93.5%', 'backend coverage']],
     name: 'Multi-Vendor E-Commerce Marketplace',
     title: 'ShopSphere: many sellers, one cart, one checkout',
     tagline: 'An Amazon-style marketplace where shoppers buy from several stores in one checkout and every payment is split between the sellers.',
@@ -107,6 +91,8 @@ export const PROJECTS = [
   },
   {
     slug: 'paperweave',
+    tier: 'personal',
+    metrics: [['65→92%', 'comparison accuracy vs plain RAG'], ['69→78%', 'citation recall'], ['43', 'evaluation questions']],
     name: 'PaperWeave',
     title: 'Agentic GraphRAG research assistant',
     tagline: 'Ask about AI, computer science, physics or math research and get answers with verified citations, plus the knowledge graph behind them.',
@@ -128,6 +114,7 @@ export const PROJECTS = [
   },
   {
     slug: 'groundwork',
+    tier: 'personal',
     name: 'Groundwork',
     title: 'Chat with your own documents',
     tagline: 'A private AI assistant that answers from your PDFs and shows exactly which page each answer came from.',
@@ -148,6 +135,7 @@ export const PROJECTS = [
   },
   {
     slug: 'financeflow',
+    tier: 'more',
     name: 'FinanceFlow',
     title: 'Personal finance dashboard',
     tagline: 'Track spending, budgets and savings goals, with charts built from your own transaction data.',
@@ -168,17 +156,18 @@ export const PROJECTS = [
   },
   {
     slug: 'portfolio',
+    tier: 'more',
     name: 'Developer Portfolio',
-    title: 'This animated portfolio',
-    tagline: 'The site you’re on: scroll-driven animation, an interactive hero and a quick-find menu, deployed automatically.',
+    title: 'This portfolio',
+    tagline: 'The site you’re on: a static Next.js site with light and dark modes and a quick-find menu, deployed on every push.',
     year: 'Portfolio',
-    tags: ['Next.js 15', 'React 19', 'GSAP', 'Lenis', 'Motion'],
+    tags: ['Next.js 15', 'React 19', 'GSAP', 'Lenis', 'GitHub Actions'],
     problem: 'A CV on paper doesn’t show how you build. A portfolio should let a recruiter see the work and find what they need in seconds.',
-    solution: 'A static Next.js site with smooth scroll-driven animation, an interactive hero, light and dark modes, and a quick-find menu so visitors can jump straight to a project, the resume or contact details.',
+    solution: 'A static Next.js site with case-study project rows, subtle scroll motion, light and dark modes, and a quick-find menu so visitors can jump straight to a project, the resume or contact details.',
     highlights: [
       'Next.js App Router, exported as a static site and deployed to GitHub Pages through a GitHub Actions workflow (Netlify config included)',
-      'GSAP ScrollTrigger and Lenis smooth scrolling, Motion layout transitions, a pointer-tilt hero photo inside an animated SVG orbit',
-      'Ctrl/Cmd+K quick navigation and an embedded resume viewer with PDF download',
+      'Subtle GSAP ScrollTrigger reveals and Lenis smooth scrolling, all switched off when the visitor prefers reduced motion',
+      'Ctrl/Cmd+K quick navigation to any section, project or link',
       'One data file drives all projects, skills and experience'
     ],
     images: ['/projects/portfolio-1.png'],
@@ -187,10 +176,11 @@ export const PROJECTS = [
   },
   {
     slug: 'aizen-map',
+    tier: 'personal',
     name: 'Aizen Map',
     title: 'Discover places in Bengaluru',
     tagline: 'A linked map and list of cafés, food, malls and screenings across Bengaluru, with search, filters and your live location.',
-    year: 'Maps · Live',
+    year: 'First deployment · Live',
     tags: ['Next.js', 'TypeScript', 'Leaflet', 'Tailwind CSS', 'Netlify'],
     problem: 'Finding something nearby means jumping between maps, listings and event pages that don’t agree with each other.',
     solution: 'One page with a linked map and list. Pick All, Tonight or Explore, filter by category, neighbourhood or date, see what’s near you, save favourites, and only see events that are still on. Every listing links to its source, and it’s live on Netlify.',
@@ -209,6 +199,7 @@ export const PROJECTS = [
   },
   {
     slug: 'promptlab',
+    tier: 'more',
     name: 'PromptLab',
     title: 'AI prompt playground',
     tagline: 'Write, reuse and test prompts with model settings and saved conversations.',
@@ -228,6 +219,7 @@ export const PROJECTS = [
   },
   {
     slug: 'calorie-tracker',
+    tier: 'more',
     name: 'Calorie Tracker',
     title: 'Daily food and calorie log',
     tagline: 'Log meals, set a daily goal and see progress by date.',
@@ -300,9 +292,6 @@ export const TECH = [
 ];
 
 export const TECH_ALSO = ['RAG', 'GraphRAG', 'Embeddings', 'Hybrid search', 'REST APIs', 'Prompt engineering', 'Java'];
-
-/* "Currently building" panel in the About section (hidden while the list is empty). */
-export const NOW_BUILDING = [];
 
 export const EXPERIENCE = [
   {
