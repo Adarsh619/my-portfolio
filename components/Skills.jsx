@@ -22,18 +22,23 @@ export default function Skills() {
       </div>
 
       <div data-reveal>
-        <ul className={`stack-grid${filtered ? ' filtered' : ''}`}>
-          {TECH.map((t) => (
-            <li key={t.name} className={`stack-tile${t.group === group ? ' on' : ''}`}>
-              <i
-                className="stack-ico"
-                aria-hidden="true"
-                style={{ '--src': `url(${asset(`/icons/${t.icon}.svg`)})`, ...(t.brand ? { '--brand': t.brand } : {}) }}
-              />
-              <span>{t.name}</span>
-            </li>
+        {/* Two rows scroll right to left; each list is doubled so the loop is seamless. Hover pauses a row and lifts the tile. */}
+        <div className={`stack-marquee${filtered ? ' filtered' : ''}`}>
+          {[TECH.slice(0, Math.ceil(TECH.length / 2)), TECH.slice(Math.ceil(TECH.length / 2))].map((row, r) => (
+            <ul key={r} className={`stack-row stack-row-${r}`}>
+              {[...row, ...row].map((t, i) => (
+                <li key={`${t.name}-${i}`} className={`stack-tile${t.group === group ? ' on' : ''}`} aria-hidden={i >= row.length || undefined}>
+                  <i
+                    className="stack-ico"
+                    aria-hidden="true"
+                    style={{ '--src': `url(${asset(`/icons/${t.icon}.svg`)})`, ...(t.brand ? { '--brand': t.brand } : {}) }}
+                  />
+                  <span>{t.name}</span>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
         <p className="stack-also"><b>Also</b>{TECH_ALSO.join(' · ')}</p>
       </div>
       </div>

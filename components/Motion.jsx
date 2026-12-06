@@ -38,6 +38,13 @@ export default function Motion() {
       gsap.utils.toArray('.sec-line').forEach((el) => {
         gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
       });
+      // Work timeline: the rail fills with scroll; each project slides in from the right as it is reached.
+      gsap.utils.toArray('.timeline').forEach((tl) => {
+        gsap.to(tl.querySelector('.tl-fill'), { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 55%', end: 'bottom 55%', scrub: 0.4 } });
+      });
+      gsap.utils.toArray('.case, .more-list li, .tier-head').forEach((el) => {
+        gsap.from(el, { opacity: 0, x: 48, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+      });
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
         gsap.from(el, { opacity: 0, y: 24, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });

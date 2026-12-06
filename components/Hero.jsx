@@ -5,14 +5,8 @@ import { PERSON, PROOF, asset } from '@/data/portfolio';
 
 export default function Hero() {
   const go = useGo();
-  // Cursor spotlight over the grid (CSS reads --mx/--my).
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
   return (
-    <section id="top" className="hero" onPointerMove={onMove}>
+    <section id="top" className="hero">
       <div className="wrap hero-grid">
         <div>
           <p className="status" data-hero><span className="dot pulse" aria-hidden="true" />{PERSON.availability}</p>
