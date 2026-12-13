@@ -413,3 +413,5 @@ html.motion .hw > span { transform: translateY(110%); animation: hero-show 0s 2.
 .hero { background-image: none; }
 .section::before { content: none; }
 .band { background: transparent; }
+.verify { color: var(--accent); font-weight: 500; border-bottom: 1px solid currentColor; }
+.tier-head::before { content: none; } .timeline .tier-head::before { content: ""; }

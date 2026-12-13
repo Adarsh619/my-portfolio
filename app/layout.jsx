@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weigh
 const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');d.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){d.setAttribute('data-theme','light');}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');})();`;
 
 export const metadata = {
-  title: 'Adarsh Pradhan R — Full-Stack Developer',
+  title: 'Adarsh Pradhan R — Full-Stack & AI Engineer',
   description: 'Full-stack developer in Bengaluru building SaaS platforms, marketplaces and AI-powered apps with TypeScript, React, Next.js, Node.js and PostgreSQL.'
 };
 

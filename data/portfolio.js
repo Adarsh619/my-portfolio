@@ -11,21 +11,21 @@ export const asset = (path) => `${BASE_PATH}${path}`;
 export const PERSON = {
   name: 'Adarsh Pradhan R',
   initials: 'AP',
-  role: 'Frontend and Full-Stack Developer',
+  role: 'Full-Stack & AI Engineer',
   headline: 'Full-stack developer building SaaS platforms, marketplaces and AI-powered apps that cite their sources, with TypeScript, React, Next.js, Node.js and PostgreSQL. I take products from database design to deployment, with tested code and clean, fast interfaces.',
   location: 'Bengaluru, India',
-  availability: 'Full-Stack Developer Intern at Nexvia Technologies · Open to roles · Bengaluru',
+  availability: 'Full-Stack & AI Engineer · Open to roles · Bengaluru',
   statement: 'I build full-stack products, from the database to the deploy.',
   email: 'adarshpradhan77@gmail.com',
   linkedin: 'https://linkedin.com/in/adarshpradhan02',
   github: 'https://github.com/Adarsh619',
-  bio: 'I’m a Full-Stack Developer Intern at Nexvia Technologies. There I built and deployed a Multi-Tenant SaaS Project Management Platform and ShopSphere, a multi-vendor marketplace. Outside work I built and deployed PaperWeave, an AI research assistant. Earlier projects include Groundwork, a PDF assistant that cites its pages, Aizen Map, a Bengaluru discovery app live on Netlify, and this portfolio. I have a B.Tech in Computer Science, I’m pursuing an MCA, and I bring two years of experience in tech support and IT recruitment.',
+  bio: 'I’m a Full-Stack & AI Engineer. At Nexvia Technologies I built and deployed a Multi-Tenant SaaS Project Management Platform and ShopSphere, a multi-vendor marketplace. Outside work I built PaperWeave, an agentic GraphRAG research assistant, and Groundwork, a PDF assistant that cites its pages, plus Aizen Map and this portfolio. I have a B.Tech in Computer Science and two years of experience in tech support and IT recruitment.',
 };
 
 /* Proof strip under the hero: [value, label]. Plain numbers count up on first view. */
 export const PROOF = [
   ['526', 'automated tests in my internship projects'],
-  ['5', 'live products'],
+  ['6', 'live products'],
   ['9', 'projects built'],
   ['0', 'errors across 5,403 load-test requests']
 ];
@@ -82,6 +82,7 @@ export const PROJECTS = [
       'A split-and-escrow ledger: each store’s share is held until delivery, with refunds when a part is cancelled',
       'Typo-tolerant Elasticsearch search with filters across 214 products from 5 stores',
       'Direct-to-S3 image uploads, coupons, per-store invoice PDFs, verified reviews and admin analytics',
+      'Typo-tolerant Elasticsearch search over 214 products, direct-to-S3 image uploads, coupons and per-store invoice PDFs; deployed on AWS EC2 and Vercel',
       '201 backend tests (93.5% coverage) and 65 frontend tests; load-tested live at 5,403 requests with 0 errors',
       'API, worker and databases on AWS EC2, frontend on Vercel, CI on GitHub Actions'
     ],
@@ -92,12 +93,12 @@ export const PROJECTS = [
   {
     slug: 'paperweave',
     tier: 'personal',
-    metrics: [['65→92%', 'comparison accuracy vs plain RAG'], ['69→78%', 'citation recall'], ['43', 'evaluation questions']],
+    metrics: [['65→92%', 'comparison accuracy vs plain RAG'], ['69→78%', 'citation recall'], ['9,153', 'papers in the knowledge graph']],
     name: 'PaperWeave',
     title: 'Agentic GraphRAG research assistant',
     tagline: 'Ask about AI, computer science, physics or math research and get answers with verified citations, plus the knowledge graph behind them.',
     year: 'AI app · Live',
-    tags: ['Python', 'FastAPI', 'LangGraph', 'Neo4j', 'Qdrant', 'Next.js', 'Groq'],
+    tags: ['Python', 'FastAPI', 'LangGraph', 'Neo4j', 'Qdrant', 'Next.js', 'Groq', 'Docker'],
     problem: 'Research chatbots answer confidently but can’t show where a claim came from, and plain vector search can’t follow how papers build on each other.',
     solution: 'A research assistant that answers questions about AI, computer science, physics and math papers with verified citations, and shows the knowledge graph of papers and methods behind every answer.',
     highlights: [
@@ -106,7 +107,8 @@ export const PROJECTS = [
       'Hybrid dense + BM25 search in Qdrant; answers stream with verified arXiv citations and an interactive graph view',
       'Beats vector-only RAG on 43 test questions: context recall 71% → 82%, citation recall 69% → 78%, comparisons 65% → 92%; declines off-topic questions',
       'Follow-up questions, a trends page, and saved example answers that work while the free-tier backend sleeps',
-      '41 backend tests and CI on GitHub Actions; Next.js on Vercel, FastAPI on Render, Neo4j AuraDB and Qdrant Cloud'
+      'Neo4j knowledge graph of 9,153 arXiv papers across 30 topics (88,968 citations, 55,756 LLM-extracted methods, datasets and tasks)',
+      '73 automated tests and CI on GitHub Actions; Next.js on Vercel, FastAPI on Render, Neo4j AuraDB and Qdrant Cloud'
     ],
     images: ['/projects/paperweave-1.png', '/projects/paperweave-2.png'],
     liveUrl: 'https://paperweave-woad.vercel.app',
@@ -118,8 +120,8 @@ export const PROJECTS = [
     name: 'Groundwork',
     title: 'Chat with your own documents',
     tagline: 'A private AI assistant that answers from your PDFs and shows exactly which page each answer came from.',
-    year: 'AI app',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'pgvector', 'Ollama'],
+    year: 'AI app · Live',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'pgvector', 'Qwen3'],
     problem: 'General chatbots can invent answers, and they can’t see private files. People need answers they can check.',
     solution: 'You upload a PDF. The app splits it into pages, finds the passages that match your question, and answers only from them. Every answer cites the file and page. If the document doesn’t contain the answer, the assistant says so instead of guessing.',
     highlights: [
@@ -127,10 +129,11 @@ export const PROJECTS = [
       'Answers with filename and page citations, plus an “insufficient evidence” response',
       'Saved conversations and document-scoped chat, with Documents, General AI and Auto modes',
       'Row-level security and session checks so each user only sees their own files',
-      'Automated regression tests'
+      'Deployed at $0 on Vercel, Supabase and a Hugging Face ZeroGPU Space, with an evidence-only fallback when GPU quota runs out',
+      '500-page PDF processing and 260 automated tests'
     ],
     images: ['/projects/groundwork-1.png', '/projects/groundwork-2.png'],
-    liveUrl: null,
+    liveUrl: 'https://groundwork-rag-sooty.vercel.app',
     codeUrl: 'https://github.com/Adarsh619/RAG-Knowledge-Assistant'
   },
   {
@@ -295,11 +298,11 @@ export const TECH_ALSO = ['RAG', 'GraphRAG', 'Embeddings', 'Hybrid search', 'RES
 
 export const EXPERIENCE = [
   {
-    period: 'Oct 2026 – Present',
+    period: 'Oct 2026 – Dec 2026',
     location: 'Bengaluru',
     role: 'Full-Stack Developer Intern',
     company: 'Nexvia Technologies',
-    summary: 'Building full-stack features end to end. Shipped two live platforms: a Multi-Tenant SaaS Project Management Platform (TaskFlow) with Node.js, TypeScript, React and Stripe billing, and ShopSphere, a multi-vendor marketplace with split payments, built on Node.js, PostgreSQL and Elasticsearch. Both have CI/CD pipelines and 526 automated tests between them.'
+    summary: 'Built full-stack features end to end. Shipped two live platforms: a Multi-Tenant SaaS Project Management Platform (TaskFlow) with Node.js, TypeScript, React and Stripe billing, and ShopSphere, a multi-vendor marketplace with split payments, built on Node.js, PostgreSQL and Elasticsearch. Both have CI/CD pipelines and 526 automated tests between them.'
   },
   {
     period: 'Jul 2026 – Sep 2026',
@@ -325,12 +328,11 @@ export const EXPERIENCE = [
 ];
 
 export const EDUCATION = [
-  { period: '2026 – 2028 (pursuing)', title: 'Master of Computer Applications', org: 'Amity University Online' },
   { period: '2017 – 2021', title: 'B.Tech, Computer Science & Engineering', org: 'Pydah College of Engineering & Technology' }
 ];
 
 export const CERTIFICATIONS = [
-  { period: '2026', title: 'Claude Academy: Claude Code 101', org: 'Anthropic' },
-  { period: '2026', title: 'Claude Academy: Claude 101', org: 'Anthropic' }
+  { period: '2026', title: 'Claude Academy: Claude Code 101', org: 'Anthropic', url: 'https://academy.claude.com/verify/80f7188902bce1437f772a5087e10941' },
+  { period: '2026', title: 'Claude Academy: Claude 101', org: 'Anthropic', url: 'https://academy.claude.com/verify/8bf18b81bd8d56327177dbfdd3f8856d' }
 ];
 

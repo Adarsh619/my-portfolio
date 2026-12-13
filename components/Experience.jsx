@@ -23,7 +23,7 @@ export default function Experience() {
           {[...EDUCATION, ...CERTIFICATIONS].map((e) => (
             <div className="row" key={e.title}>
               <p className="when">{e.period}</p>
-              <div><h3>{e.title}</h3><p>{e.org}</p></div>
+              <div><h3>{e.title}</h3><p>{e.org}{e.url && <> · <a className="verify" href={e.url} target="_blank" rel="noopener noreferrer">Verify ↗</a></>}</p></div>
             </div>
           ))}
         </div>
