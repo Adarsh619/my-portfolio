@@ -1,14 +1,21 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { ReactLenis } from 'lenis/react';
+import { useEffect } from 'react';
+import { ReactLenis, useLenis } from 'lenis/react';
 
-/* Lenis smooth scrolling, skipped when the visitor prefers reduced motion. */
+/* Turns smooth wheel scrolling off for visitors who prefer reduced motion. */
+function RespectReducedMotion() {
+  const lenis = useLenis();
+  useEffect(() => {
+    if (lenis && matchMedia('(prefers-reduced-motion: reduce)').matches) lenis.options.smoothWheel = false;
+  }, [lenis]);
+  return null;
+}
+
+/* Lenis smooth scrolling. Always rendered the same way, so the page is never re-mounted after load. */
 export default function SmoothScroll({ children }) {
-  const [smooth, setSmooth] = useState(false);
-  useEffect(() => { setSmooth(!matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
-  if (!smooth) return children;
   return (
     <ReactLenis root options={{ lerp: 0.1, smoothWheel: true }}>
+      <RespectReducedMotion />
       {children}
     </ReactLenis>
   );

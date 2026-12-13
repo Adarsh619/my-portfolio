@@ -29,10 +29,6 @@ export default function Motion() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo('.hw > span', { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.04 })
-        .fromTo('[data-hero]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, '-=0.5');
-
       gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
       gsap.utils.toArray('.sec-line').forEach((el) => {
